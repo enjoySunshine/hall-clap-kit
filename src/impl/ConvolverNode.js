@@ -49,6 +49,7 @@ class ConvolverNode extends AudioNode {
     if (value instanceof AudioBuffer) {
       this._buffer = value;
       this._audioData = this._buffer.audioData;
+      this.dspUpdateBuffer();
     }
   }
 
@@ -64,6 +65,22 @@ class ConvolverNode extends AudioNode {
    */
   setNormalize(value) {
     this._normalize = !!value;
+  }
+
+  /**
+   * The convolution tail lasts as long as the impulse response. Returning the
+   * impulse-response duration keeps the node's outputs enabled (and the
+   * surrounding graph pulling this node block by block) after the source has
+   * finished, so samples past the first processing block are still rendered.
+   *
+   * @return {number}
+   */
+  getTailTime() {
+    if (this._audioData !== null) {
+      return this._audioData.length / this.sampleRate;
+    }
+
+    return 0;
   }
 
   /**
