@@ -1,0 +1,17 @@
+{
+  "presets": [
+    "es2015"
+  ],
+  "env": {
+    "build": {
+      "only": [ "src" ],
+      "plugins": [ "unassert" ]
+    },
+    "development": {
+      "presets": [ "power-assert" ]
+    },
+    "cover": {
+      "plugins": [ "istanbul" ]
+    }
+  }
+}
